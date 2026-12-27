@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smart Resource & Timetable Optimizer (SRTO)
 
-## Getting Started
+An AI-powered **Computational Intelligence** platform for university timetable generation, conflict resolution, and resource utilization analytics.
 
-First, run the development server:
+## Computational Intelligence Architecture
+
+SRTO models university timetabling as a multi-constraint combinatorial optimization problem and provides **three selectable metaheuristic solvers** in Python (`backend/app/engine/`):
+
+1. **Hybrid Memetic Genetic Algorithm (`hybrid`)** — Combines DEAP evolutionary search (elitism, tournament selection, two-point crossover, gene mutation) with a greedy **local-search conflict-repair operator** to eliminate hard clashes rapidly.
+2. **Genetic Algorithm (`ga`)** — Pure evolutionary optimization using DEAP with per-generation population telemetry.
+3. **Simulated Annealing (`sa`)** — Probabilistic metaheuristic with geometric cooling schedule and Metropolis acceptance criterion.
+
+### Constraint Engine (`backend/app/engine/constraints.py`)
+- **Hard Constraints** (penalty `-200` each):
+  - Faculty Double-Booking (`FACULTY_DOUBLE_BOOKING`)
+  - Classroom Double-Booking (`ROOM_DOUBLE_BOOKING`)
+  - Student Section Overlap (`STUDENT_GROUP_OVERLAP`)
+- **Soft Constraints** (penalty `-15` each):
+  - Faculty Daily Overload (`FACULTY_DAILY_OVERLOAD`)
+  - Consecutive Teaching Fatigue (`CONSECUTIVE_FACULTY_FATIGUE`)
+  - Student Idle Gaps (`STUDENT_IDLE_GAP`)
+
+### Key Features
+- **Interactive CI Timetable Studio** (`/admin/timetable`): Select algorithm, tune generations & population size, run live optimization, inspect **Evolutionary Fitness Convergence Curves** (Chart.js), benchmark all 3 algorithms side-by-side, and export to CSV.
+- **Role-Based Auth (JWT + bcrypt)**: Admin, Faculty, and Student portals with demo credentials (`admin@srto.com` / `admin123`).
+- **Resource Analytics**: Room utilization percentage, faculty workload distribution (min/avg/max), and automated optimization suggestions.
+
+## Quick Start (Unified Single Command)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+python run.py
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This seeds the database and launches both:
+- **FastAPI + CI Engine**: `http://127.0.0.1:8000` (API Docs at `/docs`)
+- **Web Dashboard**: `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+- **Frontend**: Deployed on Vercel (root directory `.`) with `NEXT_PUBLIC_API_URL` pointing to the backend URL.
+- **Backend**: Deployed on Render (root directory `backend`, start command `uvicorn app.main:app --host 0.0.0.0 --port $PORT`).
+- **Docker**: `docker-compose up --build`
