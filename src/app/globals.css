@@ -29,25 +29,25 @@
 }
 
 .dark {
-  --background: 224 71.4% 4.1%;
-  --foreground: 210 40% 98%;
-  --card: 224 71.4% 4.1%;
-  --card-foreground: 210 40% 98%;
-  --popover: 224 71.4% 4.1%;
-  --popover-foreground: 210 40% 98%;
-  --primary: 258 90% 66%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;
-  --accent-foreground: 210 40% 98%;
-  --destructive: 0 62.8% 30.6%;
+  --background: 222 47% 8%;
+  --foreground: 213 31% 95%;
+  --card: 222 44% 12%;
+  --card-foreground: 213 31% 95%;
+  --popover: 222 44% 12%;
+  --popover-foreground: 213 31% 95%;
+  --primary: 263 85% 72%;
+  --primary-foreground: 222 47% 8%;
+  --secondary: 222 36% 18%;
+  --secondary-foreground: 213 31% 95%;
+  --muted: 222 36% 16%;
+  --muted-foreground: 215 22% 68%;
+  --accent: 263 45% 24%;
+  --accent-foreground: 263 90% 88%;
+  --destructive: 0 65% 48%;
   --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;
-  --input: 217.2 32.6% 17.5%;
-  --ring: 258 90% 66%;
+  --border: 222 32% 20%;
+  --input: 222 32% 20%;
+  --ring: 263 85% 72%;
 }
 
 @theme inline {
@@ -85,7 +85,7 @@ body {
 
 /* Custom UI Utilities to match the image */
 .btn-gradient {
-  @apply bg-gradient-to-r from-violet-600 to-blue-500 text-white shadow-md hover:opacity-90 transition-opacity;
+  @apply bg-gradient-to-r from-purple-400 to-violet-500 text-slate-950 font-semibold shadow-md shadow-purple-500/20 hover:opacity-90 transition-opacity;
 }
 .pill-toggle-container {
   @apply flex p-1 bg-muted rounded-full w-fit;
