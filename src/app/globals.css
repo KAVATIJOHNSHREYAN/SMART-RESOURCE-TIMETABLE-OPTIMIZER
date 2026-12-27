@@ -35,8 +35,8 @@
   --card-foreground: 213 31% 95%;
   --popover: 222 44% 12%;
   --popover-foreground: 213 31% 95%;
-  --primary: 263 85% 72%;
-  --primary-foreground: 222 47% 8%;
+  --primary: 245 82% 67%;
+  --primary-foreground: 210 40% 98%;
   --secondary: 222 36% 18%;
   --secondary-foreground: 213 31% 95%;
   --muted: 222 36% 16%;
@@ -85,7 +85,7 @@ body {
 
 /* Custom UI Utilities to match the image */
 .btn-gradient {
-  @apply bg-gradient-to-r from-purple-400 to-violet-500 text-slate-950 font-semibold shadow-md shadow-purple-500/20 hover:opacity-90 transition-opacity;
+  @apply bg-gradient-to-r from-indigo-500 via-violet-500 to-blue-500 text-white font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-violet-500/40 hover:brightness-110 active:scale-[0.98] transition-all duration-200 [&_svg]:drop-shadow-[0_1px_2px_rgba(0,0,0,0.35)];
 }
 .pill-toggle-container {
   @apply flex p-1 bg-muted rounded-full w-fit;
