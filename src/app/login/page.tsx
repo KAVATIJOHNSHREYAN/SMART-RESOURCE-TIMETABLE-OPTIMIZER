@@ -11,7 +11,7 @@ function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const login = useAuthStore((state) => state.login);
-  
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -30,11 +30,11 @@ function LoginContent() {
       formData.append('password', password);
 
       const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-      let apiUrl = rawApiUrl.replace(/\/$/, '');
+      let apiUrl = rawApiUrl.replace(/\/api\/v1\/?$/, '').replace(/\/$/, '');
       if (!apiUrl.startsWith('http')) {
         apiUrl = `https://${apiUrl}`;
       }
-      
+
       const response = await fetch(`${apiUrl}/api/v1/auth/login`, {
         method: 'POST',
         headers: {
@@ -66,7 +66,7 @@ function LoginContent() {
 
       // Log in the user via Zustand store
       login(user, token);
-      
+
       const redirectUrl = searchParams.get('redirect') || '/admin/dashboard';
       router.push(redirectUrl);
     } catch (err: unknown) {
@@ -165,7 +165,7 @@ function LoginContent() {
             </button>
           </div>
 
-          <button 
+          <button
             type="submit"
             disabled={loading}
             className="btn-gradient w-full py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 mt-6 disabled:opacity-70"

@@ -25,7 +25,7 @@ export default function RegisterPage() {
 
     try {
       const rawApiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-      let apiUrl = rawApiUrl.replace(/\/$/, '');
+      let apiUrl = rawApiUrl.replace(/\/api\/v1\/?$/, '').replace(/\/$/, '');
       if (!apiUrl.startsWith('http')) {
         apiUrl = `https://${apiUrl}`;
       }
